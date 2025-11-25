@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Cintaku! ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================== */
+        /* === 1. GAYA DASAR & TATA LETAK === */
+        /* ========================== */
+        body {
+            background: linear-gradient(135deg, #fce4ec 0%, #f48fb1 100%); 
+            font-family: 'Great Vibes', cursive; 
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; 
+        }
+
+        .center-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 20; 
+        }
+
+        /* ========================== */
+        /* === 2. HATI BESAR BERDETAK === */
+        /* ========================== */
+        .heart {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            background-color: #e91e63; 
+            transform: rotate(-45deg);
+            margin-bottom: 50px;
+            box-shadow: 0 5px 20px rgba(233, 30, 99, 0.7);
+            cursor: pointer;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 90px;
+            background-color: #e91e63;
+            border-radius: 50%;
+        }
+
+        .heart:before { top: -50px; left: 0; }
+        .heart:after { left: 50px; top: 0; }
+
+        /* Keyframes Detak */
+        @keyframes pulse {
+            0% { transform: scale(1) rotate(-45deg); opacity: 1; }
+            50% { transform: scale(1.15) rotate(-45deg); opacity: 0.9; }
+            100% { transform: scale(1) rotate(-45deg); opacity: 1; }
+        }
+
+        .heart.is-pulsing {
+            animation: pulse 1s infinite;
+        }
+
+        /* ========================== */
+        /* === 3. KOTAK PESAN MUNCUL === */
+        /* ========================== */
+        .message-box {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            color: #4a4a4a;
+            width: 300px;
+            opacity: 0; 
+            transform: translateY(20px);
+            transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+        }
+
+        .message-box.show {
+            opacity: 1; 
+            transform: translateY(0);
+        }
+
+        h1 { color: #d81b60; font-size: 2.5em; margin-top: 0; }
+        p { font-size: 1.2em; }
+        .signature { margin-top: 20px; font-size: 1.5em; color: #880e4f; }
+
+        /* ========================== */
+        /* === 4. HATI JATUH (FALLING HEARTS) === */
+        /* ========================== */
+        .falling-heart {
+            position: absolute;
+            top: -50px; 
+            color: #ff69b4; 
+            font-size: 20px;
+            z-index: 10; 
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        /* Keyframes Goyangan Horizontal (Sway) */
+        @keyframes sway {
+            0% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(25px) rotate(10deg); } 
+            100% { transform: translateX(0) rotate(0deg); }
+        }
+        
+        /* Keyframes Jatuh Vertikal (Fall) */
+        @keyframes fall {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0.5; } 
+        }
+    </style>
+</head>
+<body>
+    
+    <audio id="backgroundMusic" loop autoplay>
+        <source src="Jaz - Bersamamu (Official Lyric Video).mp3" type="audio/mp3">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    <div class="center-container">
+        <div class="heart" id="pulsingHeart"></div>
+        
+        <div class="message-box" id="birthdayMessage">
+            <h1>Selamat Ulang Tahun Adek Cantik!</h1>
+            <p>Setiap detak jantungku adalah untukmu. Kamu adalah hadiah terindah dalam hidupku. Klik hati ini untuk memutar/menghentikan musik!</p>
+            <p class="signature">Cintaku,</p>
+            <p class="signature">Rian Syahputra</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const heart = document.getElementById('pulsingHeart');
+            const messageBox = document.getElementById('birthdayMessage');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            
+            // 1. Logic: Detak Jantung dan Pesan
+            heart.classList.add('is-pulsing'); 
+
+            setTimeout(() => {
+                messageBox.classList.add('show');
+            }, 2000); 
+
+            // === FUNGSI UTAMA: KLIK HATI ===
+            heart.addEventListener('click', function() {
+                // A. Logic Animasi Detak Cepat
+                heart.classList.remove('is-pulsing');
+                void heart.offsetWidth; 
+                heart.classList.add('is-pulsing');
+                heart.style.animationDuration = '0.5s'; 
+
+                setTimeout(() => {
+                    heart.style.animationDuration = '1s';
+                }, 1000);
+                
+                // B. Logic Toggle Musik (Play / Pause)
+                if (backgroundMusic.paused) {
+                    // Jika musik terhenti, coba putar
+                    backgroundMusic.play().then(() => {
+                        console.log("Musik diputar.");
+                    }).catch(error => {
+                        console.error("Gagal memutar musik:", error);
+                    });
+                } else {
+                    // Jika musik sedang diputar, hentikan
+                    backgroundMusic.pause();
+                    console.log("Musik dihentikan.");
+                }
+            });
+            // ===============================
+            
+            // 2. Logic: Hati Berjatuhan
+            
+            function createFallingHeart() {
+                const heartElement = document.createElement('div');
+                heartElement.classList.add('falling-heart');
+                heartElement.innerHTML = '💖'; 
+                
+                const startX = Math.random() * window.innerWidth;
+                heartElement.style.left = `${startX}px`;
+
+                const duration = Math.random() * 5 + 3;
+                const swayDuration = Math.random() * 4 + 2; 
+
+                // Gabungkan animasi jatuh dan goyang
+                heartElement.style.animation = 
+                    `fall ${duration}s linear infinite, ` +
+                    `sway ${swayDuration}s ease-in-out infinite alternate`;
+
+                const size = Math.random() * 10 + 15; 
+                heartElement.style.fontSize = `${size}px`;
+
+                document.body.appendChild(heartElement);
+
+                setTimeout(() => {
+                    heartElement.remove();
+                }, (duration * 1000) + 500); 
+            }
+
+            setInterval(createFallingHeart, 300); 
+            
+            // 3. Logic: Coba Putar Musik Otomatis (Saat Halaman Dimuat)
+            const playPromise = backgroundMusic.play();
+
+            if (playPromise !== undefined) {
+              playPromise.then(_ => {
+                console.log("Musik berhasil diputar otomatis.");
+              })
+              .catch(error => {
+                console.warn("Musik gagal diputar otomatis. Musik akan dimainkan/dihentikan saat Anda mengklik hati.");
+              });
+            }
+        });
+    </script>
+</body>
+</html>
